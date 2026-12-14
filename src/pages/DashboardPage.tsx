@@ -32,7 +32,7 @@ import {
   groupExpensesByCategory,
   groupMonthlyIncomeVsExpense,
 } from '../utils/calculations';
-import { formatCurrency, formatDate } from '../utils/formatters';
+import { formatCurrency, formatDate, getCurrentMonthIST } from '../utils/formatters';
 import { TransactionModal } from '../components/TransactionModal';
 
 const CHART_COLORS = ['#ef4444', '#f97316', '#eab308', '#8b5cf6', '#06b6d4', '#3b82f6', '#ec4899'];
@@ -45,7 +45,7 @@ export function DashboardPage() {
 
   const [modalOpen, setModalOpen] = useState(false);
 
-  const currentMonth = new Date().toISOString().slice(0, 7);
+  const currentMonth = getCurrentMonthIST();
 
   const summary = useMemo(() => calculateSummary(transactions), [transactions]);
   const monthSummary = useMemo(

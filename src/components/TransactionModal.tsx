@@ -8,7 +8,7 @@ import {
   type Transaction,
   type TransactionType,
 } from '../types/finance';
-import { cn } from '../utils/formatters';
+import { cn, getTodayIST } from '../utils/formatters';
 
 interface TransactionModalProps {
   isOpen: boolean;
@@ -30,7 +30,7 @@ export function TransactionModal({
   const [categoryName, setCategoryName] = useState('');
   const [accountName, setAccountName] = useState('');
   const [toAccountName, setToAccountName] = useState('');
-  const [date, setDate] = useState(new Date().toISOString().slice(0, 10));
+  const [date, setDate] = useState(getTodayIST());
   const [description, setDescription] = useState('');
   const [notes, setNotes] = useState('');
   const [error, setError] = useState<string | null>(null);
@@ -68,7 +68,7 @@ export function TransactionModal({
       );
       setAccountName(availableAccounts[0] ?? 'UPI');
       setToAccountName(availableAccounts[1] ?? 'Bank Account');
-      setDate(new Date().toISOString().slice(0, 10));
+      setDate(getTodayIST());
       setDescription('');
       setNotes('');
     }

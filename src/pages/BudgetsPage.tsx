@@ -3,7 +3,7 @@ import { AlertTriangle, Plus, Trash2 } from 'lucide-react';
 import { useFinance } from '../context/FinanceContext';
 import { useAuth } from '../context/AuthContext';
 import { calculateBudgetUsage } from '../utils/calculations';
-import { formatCurrency } from '../utils/formatters';
+import { formatCurrency, getCurrentMonthIST } from '../utils/formatters';
 import { DEFAULT_EXPENSE_CATEGORIES } from '../types/finance';
 
 export function BudgetsPage() {
@@ -11,7 +11,7 @@ export function BudgetsPage() {
   const { profile } = useAuth();
   const currency = profile?.currency ?? 'INR';
 
-  const [month, setMonth] = useState(new Date().toISOString().slice(0, 7));
+  const [month, setMonth] = useState(getCurrentMonthIST());
   const [selectedCategory, setSelectedCategory] = useState<string>('OVERALL');
   const [amount, setAmount] = useState('');
   const [error, setError] = useState<string | null>(null);

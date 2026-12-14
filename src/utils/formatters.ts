@@ -7,6 +7,21 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
+/** Returns today's date in India Standard Time (Asia/Kolkata) as YYYY-MM-DD */
+export function getTodayIST(): string {
+  return new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Kolkata',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).format(new Date());
+}
+
+/** Returns current month in India Standard Time (Asia/Kolkata) as YYYY-MM */
+export function getCurrentMonthIST(): string {
+  return getTodayIST().slice(0, 7);
+}
+
 const CURRENCY_CONFIG: Record<CurrencyCode, { locale: string; currency: string; symbol: string }> = {
   INR: { locale: 'en-IN', currency: 'INR', symbol: '₹' },
   USD: { locale: 'en-US', currency: 'USD', symbol: '$' },
